@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Registration Form</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #eef2f7;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+}
+
+.container {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+h2 {
+    text-align: center;
+    color: #294c70;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 13px 0 7px;
+    font-weight: bold;
+    color: #333;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    background: white;
+}
+
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: #477ca8;
+}
+
+.password-box {
+    display: flex;
+    gap: 8px;
+}
+
+.password-box input {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-box button {
+    padding: 0 12px;
+    border: 1px solid #ccc;
+    background: #e5e9ef;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.gender {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.gender label {
+    font-weight: normal;
+}
+
+.gender input {
+    width: auto;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.buttons button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.submit {
+    background: #294c70;
+    color: white;
+}
+
+.reset {
+    background: #e5e9ef;
+    color: #333;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Student Registration</h2>
+<p class="subtitle">Enter your details below</p>
+
+<form action="register.php"method="POST">
+
+<label>Full Name</label>
+<input type="text" name="fullname"
+placeholder="Enter your full name" required>
+
+<label>Email Address</label>
+<input type="email" name="email"
+placeholder="Enter your email" required>
+
+<label>Mobile Number</label>
+<input
+    type="text"
+    id="mobile"
+    name="mobile"
+    placeholder="Enter 10-digit mobile number"
+    inputmode="numeric"
+    pattern="[0-9]{10}"
+    maxlength="10"
+    oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0,10)"
+    required
+>
+
+<label>Password</label>
+
+<div class="password-box">
+    <input
+        type="password"
+        id="password"
+        name="password"
+        placeholder="Enter password"
+        minlength="6"
+        required
+    >
+
+    <button type="button" onclick="togglePassword()">
+        Show
+    </button>
+</div>
+
+<label>Gender</label>
+
+<div class="gender">
+    <label>
+        <input type="radio" name="gender" value="Male" required>
+        Male
+    </label>
+
+    <label>
+        <input type="radio" name="gender" value="Female">
+        Female
+    </label>
+
+    <label>
+        <input type="radio" name="gender" value="Other">
+        Other
+    </label>
+</div>
+
+<label>Course</label>
+
+<select name="course" required>
+    <option value="">Select Course</option>
+    <option value="CSE">CSE</option>
+    <option value="ECE">ECE</option>
+    <option value="EEE">EEE</option>
+    <option value="Mechanical">Mechanical</option>
+    <option value="Civil">Civil</option>
+</select>
+
+<label>Address</label>
+
+<textarea name="address" rows="3"
+placeholder="Enter your address" required></textarea>
+
+<div class="buttons">
+
+<button type="submit" class="submit">
+Register
+</button>
+</form>
+
+<button type="reset" class="reset">
+Reset
+</button>
+
+</div>
+
+</form>
+</div>
+
+<script>
+
+function togglePassword() {
+
+    let password = document.getElementById("password");
+    let button = password.nextElementSibling;
+
+    if (password.type === "password") {
+        password.type = "text";
+        button.textContent = "Hide";
+    } else {
+        password.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+document.getElementById("registrationForm")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    alert("Student Registration Successful!");
+
+    this.reset();
+
+    document.querySelector(".password-box button").textContent = "Show";
+
+});
+
+</script>
+
+</body>
+</html>
